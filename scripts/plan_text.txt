@@ -1,0 +1,480 @@
+[Normal] 你帮我设计一个安卓彩色墨水屏app吧，要包含计时阅读，词组训练，理解测试，进步记录，还要可以导入PDF书籍，以及大模型api接口。我建议把它设计成一个独立的 Android 阅读训练产品，而不是简单地把几种阅读功能拼在一起。 项目可以定位为： 面向小学1～6年级的 AI 智能阅读训练平台，专门适配安卓彩色墨水屏设备。 它既是一个阅读器，也是一个阅读能力训练系统。孩子可以阅读 PDF，Epub或者Mobi书籍、训练词组识别、进行限时阅读、完成 AI 阅读理解测试，家长可以查看长期成长数据。
+[Normal] 一、项目整体定位 ReadFlow AI 儿童智能阅读训练平台 · Android Color E-Ink Android 原生 AI 驱动 彩色墨水屏适配 离线优先
+[Normal] 1. 核心设计目标 围绕五个核心能力建设：
+[Normal] 核心模块：计时阅读，词组训练，理解测试，进步记录， PDF，Epub或者Mobi书籍书籍 导入、解析、阅读
+[Normal] 再增加一个 AI 中枢： 根据年级生成阅读材料。 根据阅读水平自动调整难度。 从PDF，Epub或者Mobi书籍中提取内容并生成练习题。 根据错误情况分析阅读薄弱点。 自动生成每周训练计划。
+[Normal] 2. 用户角色 设计两个使用角色。
+[Normal] 儿童模式
+[Normal] 简单、直观、色彩友好的界面。
+[Normal] 以阅读和训练为核心。
+[Normal] 减少复杂菜单。
+[Normal] 通过连续训练获得成长徽章。
+[Normal] 家长模式
+[Normal] 查看阅读速度。
+[Normal] 查看理解正确率。
+[Normal] 导入和管理 PDF。
+[Normal] 设置训练计划。
+[Normal] 配置大模型 API。
+[Normal] 查看 AI 阅读能力分析。
+[Normal] 二、功能架构设计
+[Normal] ReadFlow AI 智能阅读平台
+[Normal] Android 彩色墨水屏客户端
+[Normal] 计时阅读
+[Normal] 阅读计时、速度统计、阅读历史
+[Normal] 词组训练
+[Normal] 词组识别、视幅、短句训练
+[Normal] 理解测试
+[Normal] AI出题、答题、评分
+[Normal] 进步记录
+[Normal] 阅读数据、成长报告
+[Normal] PDF 电子书管理
+[Normal] 导入、解析、阅读、章节提取、AI练习
+[Normal] AI 智能中枢
+[Normal] 大模型接口、文章生成、题目生成、能力分析
+[Normal] 本地数据中心
+[Normal] Room 数据库 · PDF文件 · 阅读记录 · 训练配置
+[Normal] 模块1：计时阅读
+[Normal] 这是整个产品的核心模块。
+[Normal] 功能设计：
+=== TABLE ===
+功能 | 具体说明
+阅读计时 | 开始、暂停、结束
+阅读材料 | 系统文章、导入PDF、自定义文本
+字数统计 | 统计有效阅读字符数
+阅读速度 | 自动计算字/分钟
+阅读标记 | 记录阅读位置
+阅读理解 | 完成后自动进入测试
+历史记录 | 保存每次阅读结果
+=== END TABLE ===
+[Normal] 核心公式：
+[Normal] V=NTV=TN​
+[Normal] V：阅读速度（字/分钟）
+[Normal] N：有效阅读字数
+[Normal] T：阅读时间（分钟）
+[Normal] 注意：中文阅读统计要统一字符口径，标点符号、空格和数字是否计入必须有明确规则。
+[Normal] 建议支持三种模式：
+[Normal] 自由阅读：不显示速度，专注内容。
+[Normal] 计时阅读：结束后显示阅读速度。
+[Normal] 训练阅读：计时后自动进入理解测试。
+[Normal] 模块2：词组训练
+[Normal] 这是针对孩子逐字阅读问题最重要的专项模块。
+[Normal] 建议分为四种训练。
+[Normal] A. 词组闪现
+[Normal] 例如：
+[Normal] 训练示例
+[Normal] 美丽的花园
+[Normal] 识别词组后点击下一组
+[Normal] 第 1 / 10 组
+[Normal] 单组显示2～6个汉字。
+[Normal] 可调节显示时间。
+[Normal] 可以根据孩子识别能力逐步增加难度。
+[Normal] 训练后检查识别正确率。
+[Normal] B. 词组组合
+[Normal] 把句子分成合理的语义单位：
+[Normal] 原句：
+[Normal] 春天来了，小鸟在树枝上快乐地唱歌。
+[Normal] 训练：
+[Normal] 春天来了 / 小鸟 / 在树枝上 / 快乐地唱歌。
+[Normal] C. 短句连读
+[Normal] 逐渐从词组升级为完整短句，减少不必要的停顿。
+[Normal] D. 视幅训练
+[Normal] 逐步训练一次识别更长的语义单位。
+[Normal] 这里有一个重要的产品原则：不要把快速闪现当成核心指标。训练速度应由孩子的识别正确率决定，避免为了追求速度而猜词。
+[Normal] 模块3：阅读理解测试
+[Normal] 支持两种题目来源：
+[Normal] 系统题库：预先设计好的年级阅读题。
+[Normal] AI出题：根据阅读材料动态生成。
+[Normal] 题型设计：
+=== TABLE ===
+题型 | 考察能力
+选择题 | 信息提取
+判断题 | 细节理解
+词语解释 | 词汇理解
+段落概括 | 归纳能力
+推理题 | 深层理解
+开放题 | 阅读表达
+=== END TABLE ===
+[Normal] 建议AI生成题目时必须附带答案、解析和原文证据位置。
+[Normal] 自动评分：
+[Normal] 客观题：自动判分。
+[Normal] 简答题：AI辅助评分。
+[Normal] 主观题：保留人工复核机制。
+[Normal] 模块4：进步记录
+[Normal] 建议建立五个核心指标：
+[Normal] 平均阅读速度。
+[Normal] 阅读理解正确率。
+[Normal] 词组识别正确率。
+[Normal] 每周阅读总字数。
+[Normal] 阅读训练完成率。
+[Normal] 统计周期：
+[Normal] 每日：训练情况。
+[Normal] 每周：阅读能力变化。
+[Normal] 每月：成长报告。
+[Normal] 每8周：阶段测评。
+[Normal] 特别建议增加一个综合指标：
+[Normal] 有效阅读效率 = 阅读速度 × 理解正确率
+[Normal] 例如：
+=== TABLE ===
+阅读速度 | 理解正确率 | 有效阅读效率
+100字/分钟 | 90% | 90
+120字/分钟 | 70% | 84
+110字/分钟 | 95% | 104.5
+=== END TABLE ===
+[Normal] 这个指标可以帮助家长避免只关注速度。
+[Normal] 模块5：电子书管理
+[Normal] 这是我建议重点开发的功能，因为孩子可以直接使用自己的课外书。
+[Normal] 功能设计：
+=== TABLE ===
+功能 | 具体说明
+书籍导入 | 系统文件选择器
+书籍阅读 | 翻页、缩放、目录
+文字提取 | 提取PDF文本
+章节管理 | 自动识别章节
+阅读定位 | 记录页码和进度
+训练转换 | 选择段落生成训练材料
+AI分析 | 根据内容生成理解题
+=== END TABLE ===
+[Normal] 三、彩色墨水屏专门适配
+[Normal] 这是项目与普通阅读 App 最大的区别。
+[Normal] 普通 Android 应用的动画、滚动、颜色渐变，不适合直接搬到彩色墨水屏上。
+[Normal] 1. UI设计原则
+=== TABLE ===
+设计项目 | 建议
+背景 | 白色、浅灰、米白
+正文 | 黑色或深灰
+强调色 | 红、黄、蓝、绿
+字号 | 正文24～32sp起步，支持调整
+行间距 | 1.5～1.8倍
+动画 | 尽量取消
+滚动 | 优先分页
+点击区域 | 大尺寸按钮
+刷新 | 根据设备能力调整
+=== END TABLE ===
+[Normal] 特别注意：彩色墨水屏的颜色表现和普通LCD不同，不能依赖低对比度颜色区分内容。
+[Normal] 2. 墨水屏刷新策略
+[Normal] 需要专门建立一个 EInkAdapter 模块。
+[Normal] 包括：
+[Normal] 全屏刷新。
+[Normal] 局部刷新。
+[Normal] 页面切换刷新。
+[Normal] 残影清理。
+[Normal] 灰阶与彩色显示模式。
+[Normal] 设备刷新模式配置。
+[Normal] 技术上要注意：
+[Normal] Android 没有一套适用于所有彩色墨水屏厂商的统一刷新控制 API。
+[Normal] 所以建议：
+[Normal] 基础层：标准 Android View / Compose。
+[Normal] 适配层：设备厂商 SDK。
+[Normal] 兼容层：普通 Android 平板模式。
+[Normal] 配置层：刷新模式、色彩映射、字体和刷新间隔。
+[Normal] 不要把某个品牌的墨水屏 SDK 写死在阅读业务中。
+[Normal] 四、大模型 API 接口设计
+[Normal] 这是整个产品的智能化核心。
+[Normal] 我建议采用模型供应商无关的 API 架构，不要将程序绑定到单一模型。
+[Normal] 1. 支持的模型服务
+[Normal] 可以考虑：
+=== TABLE ===
+模型服务
+DeepSeek API
+本地 Ollama
+Kimi会员订阅API
+Kimi开放平台API
+=== END TABLE ===
+[Normal] 这些是候选服务，具体模型和接口兼容性需要在开发时验证。
+[Normal] 2. AI 功能规划
+[Normal] AI Service Gateway
+[Normal] 统一模型调用接口
+[Normal] 文章生成
+[Normal] 词组拆分
+[Normal] 理解题生成
+[Normal] 阅读难度评估
+[Normal] 错题分析
+[Normal] 个性化计划
+[Normal] 统一 Provider 接口
+[Normal] DeepSeek
+[Normal] Kimi会员订阅API
+[Normal] Kimi开放平台API
+[Normal] 3. API 配置界面
+[Normal] 家长模式中增加模型配置页面：
+=== TABLE ===
+配置项 | 示例
+服务商 | DeepSeek
+API Base URL | 用户填写
+API Key | 用户填写
+Model | 用户填写
+Temperature | 可调节
+最大输出长度 | 可调节
+超时时间 | 可调节
+=== END TABLE ===
+[Normal] 支持：
+[Normal] 添加多个模型。
+[Normal] 测试 API 连通性。
+[Normal] 设置默认模型。
+[Normal] 设置不同任务使用不同模型。
+[Normal] 查看调用记录和 Token 消耗。
+[Normal] API 失败自动切换到本地题库。
+[Normal] 安全要求： API Key 使用 Android Keystore 保护的加密存储，不写入普通配置文件、日志或源码。如果未来增加多用户同步，建议通过自建后端代理调用模型，而不是把密钥放进应用安装包。
+[Normal] 4. AI Prompt 设计
+[Normal] 建议建立独立的 Prompt 模板库。
+[Normal] 例如：
+[Normal] 小学三年级阅读材料生成
+[Normal] text
+[Normal] 你是一名小学语文阅读训练教师。
+[Normal] 请生成一篇适合小学三年级学生的中文阅读文章。
+[Normal] 要求：
+[Normal] 1. 字数为200～300字。
+[Normal] 2. 语言自然，符合三年级认知水平。
+[Normal] 3. 句子长度适中。
+[Normal] 4. 避免生僻字和复杂表达。
+[Normal] 5. 包含明确的故事情节或知识主题。
+[Normal] 同时生成：
+[Normal] 1. 5道阅读理解题。
+[Normal] 2. 每道题的标准答案。
+[Normal] 3. 题目解析。
+[Normal] 4. 原文证据位置。
+[Normal] 5. 文章难度等级。
+[Normal] 另外需要增加一个非常重要的功能：
+[Normal] AI 不能仅凭一次阅读速度就判断孩子的真实阅读水平。需要结合多次测评、理解正确率和词组识别情况进行分析。
+[Normal] 五、技术架构与 GitHub 项目选型
+[Normal] 我建议使用 Kotlin 原生 Android 技术路线。
+[Normal] 原因是：墨水屏刷新、Android 文件系统、PDF处理和设备厂商 SDK 都需要较好的原生兼容能力。
+[Normal] 1. 技术栈
+=== TABLE ===
+层级 | 技术选择 | 用途
+开发语言 | Kotlin | 主开发语言
+UI | Jetpack Compose | 界面
+架构 | MVVM + Clean Architecture | 分层管理
+数据库 | Room | 本地数据
+配置 | DataStore | 用户设置
+异步任务 | Kotlin Coroutines | 异步处理
+PDF显示 | Android PdfRenderer | PDF渲染
+PDF解析 | PDFBox-Android | 文本提取
+OCR | ML Kit / PaddleOCR | 扫描件识别
+网络 | Retrofit + OkHttp | API请求
+JSON | Kotlin Serialization | 数据解析
+图表 | Vico 或自定义图表 | 成长报告
+依赖管理 | Gradle Version Catalog | 统一版本
+=== END TABLE ===
+[Normal] 以上都是候选技术，特别是 PDF 解析和 OCR，要在目标设备上做中文文件兼容性测试。
+[Normal] 2. 建议参考的 GitHub 项目
+[Normal] 这里建议优先复用成熟组件，不要一开始就整合多个完整阅读 App。
+[Normal] Jetpack Compose
+[Normal] Android UI 开发基础
+[Normal] GitHub
+[Normal] PdfiumAndroid
+[Normal] PDF 渲染组件，可作为备选
+[Normal] GitHub
+[Normal] Apache PDFBox
+[Normal] PDF文本处理、提取
+[Normal] GitHub
+[Normal] Google ML Kit
+[Normal] OCR、文字识别
+[Normal] GitHub
+[Normal] AndroidX Room
+[Normal] 本地数据库
+[Normal] 官方文档
+[Normal] 许可证注意事项
+[Normal] Jetpack Compose、Room：Apache 2.0 体系。
+[Normal] Apache PDFBox：Apache 2.0。
+[Normal] PdfiumAndroid：具体仓库和依赖版本需检查许可证及底层 PDFium 许可。
+[Normal] ML Kit：需要核对 Google SDK 服务条款。
+[Normal] OCR、第三方 PDF 组件应在正式集成前做依赖许可证审计。
+[Normal] 我更倾向于自己开发阅读训练业务，把第三方项目作为底层组件，而不是直接 Fork 一个复杂阅读器再修改。
+[Normal] 六、数据库设计
+[Normal] 建议从第一天就建立统一的数据模型，避免后期模块之间无法共享数据。
+[Normal] 核心数据表：
+=== TABLE ===
+数据表 | 主要字段
+UserProfile | 用户、年级、阅读等级
+ReadingMaterial | 文章、来源、难度、字数
+ReadingSession | 开始时间、结束时间、速度
+PhraseExercise | 词组、难度、识别结果
+ComprehensionTest | 题目、答案、正确率
+PDFBook | 文件路径、标题、页数
+PDFChapter | 章节、页码、正文
+TrainingPlan | 每日任务、完成情况
+AIProvider | 服务商、模型、接口配置
+AIUsageLog | 调用记录、Token、成本
+=== END TABLE ===
+[Normal] 建议所有阅读记录保留原始数据，而不是只保存平均值。这样后续才能重新计算周报、月报和成长曲线。
+[Normal] 七、开发路线图
+[Normal] 我建议按照6阶段规划，先完成一个能真正使用的产品，再逐步增加 AI 能力。
+[Normal] 6个阶段的开发计划
+[Normal] 单人开发的初步估算，实际时间取决于设备适配和开发经验。
+[Normal] 项目基础架构
+[Normal] 创建 Android 项目。
+[Normal] 搭建 Compose、Room。
+[Normal] 建立首页、儿童模式、家长模式。
+[Normal] 适配彩色墨水屏基础主题。
+[Normal] 交付：可运行的基础 App
+[Normal] 阅读训练核心
+[Normal] 计时阅读。
+[Normal] 词组训练。
+[Normal] 阅读材料管理。
+[Normal] 基础阅读速度计算。
+[Normal] 交付：可以实际训练
+[Normal] 理解测试与数据记录
+[Normal] 题库系统。
+[Normal] 自动判分。
+[Normal] 阅读历史。
+[Normal] 统计图表。
+[Normal] 交付：完整训练闭环
+[Normal] PDF，Epub，或者Mobi电子书
+[Normal] PDF，Epub，或者Mobi导入。
+[Normal] PDF，Epub，或者Mobi阅读器。
+[Normal] 文本提取。
+[Normal] OCR。
+[Normal] PDF段落转训练材料。
+[Normal] 交付：电子书阅读功能
+[Normal] 大模型接入
+[Normal] API配置中心。
+[Normal] 多模型 Provider。
+[Normal] AI生成文章。
+[Normal] AI生成阅读理解题。
+[Normal] AI阅读能力分析。
+[Normal] 交付：AI智能训练
+[Normal] 墨水屏优化与测试
+[Normal] 刷新模式适配。
+[Normal] 颜色优化。
+[Normal] 性能优化。
+[Normal] 长时间阅读测试。
+[Normal] 安装包打包。
+[Normal] 交付：第一个正式测试版
+[Normal] 八、第一版 MVP 应该包含什么？
+[Normal] 这里我建议控制开发范围。
+[Normal] 不要一开始就追求所有功能完整。
+[Normal] ReadFlow AI V1.0
+[Normal] 首个可用版本
+[Normal] 必须完成
+[Normal] Android 原生项目
+[Normal] 彩色墨水屏基础适配
+[Normal] 计时阅读
+[Normal] 词组训练
+[Normal] 阅读理解测试
+[Normal] 阅读数据记录
+[Normal] PDF导入与阅读
+[Normal] 大模型 API 配置
+[Normal] AI文章及题目生成
+[Normal] 后续版本
+[Normal] OCR扫描书籍
+[Normal] 自动章节识别
+[Normal] AI个性化训练计划
+[Normal] 家长远程查看报告
+[Normal] 多孩子档案
+[Normal] 本地小模型支持
+[Normal] 九、建议的项目目录结构
+[Normal] 建议从一开始就按照模块化架构开发：
+[Normal] text
+[Normal] ReadFlowAI/
+[Normal] │
+[Normal] ├── app/
+[Normal] │   └── AndroidApplication
+[Normal] │
+[Normal] ├── core/
+[Normal] │   ├── common/
+[Normal] │   ├── database/
+[Normal] │   ├── network/
+[Normal] │   ├── ai/
+[Normal] │   └── eink/
+[Normal] │
+[Normal] ├── feature/
+[Normal] │   ├── home/
+[Normal] │   ├── reading/
+[Normal] │   ├── phrase/
+[Normal] │   ├── comprehension/
+[Normal] │   ├── progress/
+[Normal] │   ├── library/
+[Normal] │   ├── pdfreader/
+[Normal] │   └── settings/
+[Normal] │
+[Normal] ├── domain/
+[Normal] │   ├── model/
+[Normal] │   ├── repository/
+[Normal] │   └── usecase/
+[Normal] │
+[Normal] ├── data/
+[Normal] │   ├── local/
+[Normal] │   ├── remote/
+[Normal] │   └── repository/
+[Normal] │
+[Normal] ├── ai/
+[Normal] │   ├── provider/
+[Normal] │   ├── prompt/
+[Normal] │   ├── generator/
+[Normal] │   └── analyzer/
+[Normal] │
+[Normal] ├── docs/
+[Normal] │   ├── PRD.md
+[Normal] │   ├── ARCHITECTURE.md
+[Normal] │   ├── DATABASE.md
+[Normal] │   ├── API_SPEC.md
+[Normal] │   └── ROADMAP.md
+[Normal] │
+[Normal] └── README.md
+[Normal] 十、交给harness的第一批开发任务
+[Normal] 我建议不要让harness一次性开发整个项目，而是先建立规范和基础框架。
+[Normal] 下面这段可以直接复制给harness：
+[Normal] 写作
+[Normal] ReadFlow AI 项目初始化任务
+[Normal] 你是一名资深 Android 架构师和 Kotlin 开发工程师。
+[Normal] 请创建一个名为 ReadFlow AI 的 Android 原生阅读训练应用。
+[Normal] 一、项目目标
+[Normal] 面向小学1～6年级学生，重点解决中文阅读速度慢、逐字阅读、阅读理解能力不足的问题。
+[Normal] 应用运行在 Android 平板，重点适配彩色电子墨水屏。
+[Normal] 二、技术要求
+[Normal] Kotlin
+[Normal] Jetpack Compose
+[Normal] MVVM
+[Normal] Clean Architecture
+[Normal] Room
+[Normal] DataStore
+[Normal] Retrofit
+[Normal] Kotlin Coroutines
+[Normal] Material 3
+[Normal] Gradle Version Catalog
+[Normal] 三、模块设计
+[Normal] Home：儿童阅读训练首页。
+[Normal] Reading：计时阅读。
+[Normal] Phrase：词组识别训练。
+[Normal] Comprehension：阅读理解测试。
+[Normal] Progress：阅读成长记录。
+[Normal] Library：电子书管理。
+[Normal] PDFReader：PDF阅读和文本提取。
+[Normal] AI：大模型API统一接入。
+[Normal] Settings：家长设置。
+[Normal] Eink：彩色墨水屏适配。
+[Normal] 四、开发约束
+[Normal] 所有业务模块独立。
+[Normal] UI与业务逻辑分离。
+[Normal] 所有阅读数据本地保存。
+[Normal] 支持无网络阅读和基础训练。
+[Normal] AI功能必须允许关闭。
+[Normal] API Key必须安全保存。
+[Normal] 不允许将特定墨水屏厂商SDK直接耦合到业务模块。
+[Normal] 支持普通Android平板作为开发和测试设备。
+[Normal] 所有第三方依赖必须进行许可证检查。
+[Normal] 优先保证阅读体验和儿童操作安全。
+[Normal] 五、第一阶段任务
+[Normal] 暂时不要开发全部业务功能。
+[Normal] 首先完成：
+[Normal] 项目工程结构。
+[Normal] Gradle依赖管理。
+[Normal] Compose导航。
+[Normal] Room数据库初始化。
+[Normal] 儿童模式首页。
+[Normal] 家长设置页面。
+[Normal] 彩色墨水屏基础主题。
+[Normal] EinkAdapter接口及普通屏幕实现。
+[Normal] 项目README。
+[Normal] PRD、架构设计、数据库设计文档。
+[Normal] 六、验收要求
+[Normal] 项目能够成功编译。
+[Normal] 能在Android平板运行。
+[Normal] 页面可以正常导航。
+[Normal] 数据库可以初始化。
+[Normal] 设置可以持久化。
+[Normal] 代码没有明显架构耦合。
+[Normal] 输出完整的项目文件清单。
+[Normal] 输出第一阶段开发总结和后续任务列表。
+[Normal] 每完成一个模块，先运行编译和测试，再继续下一个模块。
+[Normal] 不要只生成架构示例或伪代码，必须创建实际可运行的工程。
